@@ -268,16 +268,19 @@
   }
 
   /* ---------- Scroll reveal (links + cards) ---------- */
-  .js .tree li {
+  .js .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1);
     will-change: opacity, transform;
   }
-  .js .tree li.in-view {
+  .js .reveal.in-view {
     opacity: 1;
     transform: none;
   }
+
+  /* ---------- Mobile vertical tree ---------- */
+  .tree-mobile { display: none; }
 
   .hint {
     margin-top: 26px;
@@ -377,11 +380,51 @@
   .modal-close:hover { background: var(--accent-strong); }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 640px) {
+  @media (max-width: 767px) {
     .page { padding: 40px 12px 70px; }
-    .tree .card { width: 118px; min-height: 110px; }
-    .couple .card { width: 104px; }
-    .tree li { padding: 22px 4px 0; }
+    .tree-wrap { display: none; }
+
+    .tree-mobile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0;
+    }
+    .tree-mobile .mrow {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .tree-mobile .mrow.two::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 2px;
+      background: var(--line);
+    }
+    .tree-mobile .conn {
+      width: 2px;
+      height: 26px;
+      background: var(--line);
+    }
+    .tree-mobile .card { width: 150px; min-height: 118px; }
+    .tree-mobile .mrow.couple .card { width: 126px; }
+    .tree-mobile .marriage { padding-bottom: 0; align-self: center; }
+    .tree-mobile .mlabel {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 3px 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 999px;
+    }
   }
 </style>
 </head>
@@ -398,37 +441,37 @@
 
   <div class="tree-wrap">
     <ul class="tree">
-      <li>
+      <li class="reveal">
         <div class="card" data-id="rabab"></div>
         <ul>
-          <li><div class="card" data-id="rihab"></div></li>
-          <li><div class="card" data-id="chaimae"></div></li>
-          <li>
+          <li class="reveal"><div class="card" data-id="rihab"></div></li>
+          <li class="reveal"><div class="card" data-id="chaimae"></div></li>
+          <li class="reveal">
             <div class="couple">
               <div class="card" data-id="mohammed"></div>
               <span class="marriage">♥</span>
               <div class="card" data-id="aicha"></div>
             </div>
             <ul>
-              <li>
+              <li class="reveal">
                 <div class="side-label">Mother's side</div>
                 <ul>
-                  <li><div class="card" data-id="grandma-m"></div></li>
-                  <li><div class="card" data-id="uncles"></div></li>
-                  <li>
+                  <li class="reveal"><div class="card" data-id="grandma-m"></div></li>
+                  <li class="reveal"><div class="card" data-id="uncles"></div></li>
+                  <li class="reveal">
                     <div class="card" data-id="aunt-m"></div>
                     <ul>
-                      <li><div class="card" data-id="cousin"></div></li>
+                      <li class="reveal"><div class="card" data-id="cousin"></div></li>
                     </ul>
                   </li>
                 </ul>
               </li>
-              <li>
+              <li class="reveal">
                 <div class="side-label">Father's side</div>
                 <ul>
-                  <li><div class="card" data-id="mima"></div></li>
-                  <li><div class="card" data-id="aunt-f1"></div></li>
-                  <li><div class="card" data-id="aunt-f2"></div></li>
+                  <li class="reveal"><div class="card" data-id="mima"></div></li>
+                  <li class="reveal"><div class="card" data-id="aunt-f1"></div></li>
+                  <li class="reveal"><div class="card" data-id="aunt-f2"></div></li>
                 </ul>
               </li>
             </ul>
@@ -436,6 +479,42 @@
         </ul>
       </li>
     </ul>
+  </div>
+
+  <!-- Mobile: vertical tree, one row per relevance level -->
+  <div class="tree-mobile">
+    <div class="mrow reveal"><div class="card" data-id="rabab"></div></div>
+
+    <div class="conn reveal"></div>
+    <div class="mrow two reveal"><div class="card" data-id="rihab"></div><div class="card" data-id="chaimae"></div></div>
+
+    <div class="conn reveal"></div>
+    <div class="mrow two couple reveal">
+      <div class="card" data-id="mohammed"></div>
+      <span class="marriage">♥</span>
+      <div class="card" data-id="aicha"></div>
+    </div>
+
+    <div class="conn reveal"></div>
+    <div class="mlabel reveal">Mother's side</div>
+
+    <div class="conn reveal"></div>
+    <div class="mrow reveal"><div class="card" data-id="grandma-m"></div></div>
+
+    <div class="conn reveal"></div>
+    <div class="mrow two reveal"><div class="card" data-id="uncles"></div><div class="card" data-id="aunt-m"></div></div>
+
+    <div class="conn reveal"></div>
+    <div class="mrow reveal"><div class="card" data-id="cousin"></div></div>
+
+    <div class="conn reveal"></div>
+    <div class="mlabel reveal">Father's side</div>
+
+    <div class="conn reveal"></div>
+    <div class="mrow reveal"><div class="card" data-id="mima"></div></div>
+
+    <div class="conn reveal"></div>
+    <div class="mrow two reveal"><div class="card" data-id="aunt-f1"></div><div class="card" data-id="aunt-f2"></div></div>
   </div>
 
   <p class="hint">Tap a card for details &amp; notes</p>
@@ -505,7 +584,7 @@
   });
 
   /* ---------- Scroll reveal (observe each tree node) ---------- */
-  const lis = document.querySelectorAll('.tree li');
+  const reveals = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -514,7 +593,7 @@
       }
     });
   }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
-  lis.forEach((li) => io.observe(li));
+  reveals.forEach((el) => io.observe(el));
 
   /* ---------- Modal ---------- */
   const modal = document.getElementById('modal');
