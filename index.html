@@ -78,77 +78,63 @@
     font-size: 0.96rem;
   }
 
-  /* ---------- Tree (classic connector layout) ---------- */
-  .tree-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 10px 0 20px;
-  }
-
+  /* ---------- Tree (vertical, correct links) ---------- */
   .tree {
-    margin: 0 auto;
-    width: max-content;
-    list-style: none;
-    padding: 0;
-  }
-
-  .tree ul {
-    list-style: none;
-    display: flex;
-    position: relative;
-    padding: 26px 0 0;
-    margin: 0;
-  }
-
-  .tree li {
-    list-style: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    position: relative;
-    padding: 26px 6px 0;
+    padding: 10px 0;
   }
 
-  /* connectors */
-  .tree li::before,
-  .tree li::after {
+  .tree .mrow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+  }
+
+  .tree .mrow.two::before {
     content: "";
     position: absolute;
-    top: 0;
-    right: 50%;
-    border-top: 1.5px solid var(--line);
-    width: 50%;
-    height: 26px;
-  }
-  .tree li::after {
-    right: auto;
+    top: -14px;
     left: 50%;
-    border-left: 1.5px solid var(--line);
+    transform: translateX(-50%);
+    width: 46px;
+    height: 2px;
+    background: var(--line);
   }
-  .tree li:only-child::after,
-  .tree li:only-child::before { display: none; }
-  .tree li:only-child { padding-top: 0; }
-  .tree li:first-child::before,
-  .tree li:last-child::after { border: 0 none; }
-  .tree li:last-child::before {
-    border-right: 1.5px solid var(--line);
-    border-radius: 0 4px 0 0;
-  }
-  .tree li:first-child::after { border-radius: 4px 0 0 0; }
-  .tree ul ul::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    border-left: 1.5px solid var(--line);
-    width: 0;
+
+  .tree .conn {
+    width: 2px;
     height: 26px;
+    background: var(--line);
+  }
+
+  .tree .family {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .tree .f-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tree .heart {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 52px;
   }
 
   /* ---------- Cards ---------- */
   .tree .card {
-    width: 132px;
-    min-height: 118px;
+    width: 160px;
+    min-height: 122px;
   }
 
   .card {
@@ -238,35 +224,6 @@
     box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
   }
 
-  /* couple */
-  .couple {
-    display: flex;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .couple .card { width: 118px; }
-  .marriage {
-    align-self: center;
-    color: var(--accent);
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding-bottom: 26px;
-  }
-
-  /* side labels */
-  .side-label {
-    font-size: 0.64rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 600;
-    text-align: center;
-    padding: 2px 12px;
-    border: 1px dashed var(--border-strong);
-    border-radius: 999px;
-    margin-bottom: 4px;
-  }
-
   /* ---------- Scroll reveal (links + cards) ---------- */
   .js .reveal {
     opacity: 0;
@@ -278,9 +235,6 @@
     opacity: 1;
     transform: none;
   }
-
-  /* ---------- Mobile vertical tree ---------- */
-  .tree-mobile { display: none; }
 
   .hint {
     margin-top: 26px;
@@ -382,92 +336,8 @@
   /* ---------- Responsive ---------- */
   @media (max-width: 767px) {
     .page { padding: 40px 12px 70px; }
-    .tree-wrap { display: none; }
-
-    .tree-mobile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px 0;
-    }
-    .tree-mobile .mrow {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-    }
-    .tree-mobile .mrow.two::before {
-      content: "";
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 46px;
-      height: 2px;
-      background: var(--line);
-    }
-    .tree-mobile .conn {
-      width: 2px;
-      height: 26px;
-      background: var(--line);
-    }
-    .tree-mobile .branch {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .tree-mobile .b-vert {
-      width: 2px;
-      height: 16px;
-      background: var(--line);
-    }
-    .tree-mobile .cols {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      position: relative;
-    }
-    .tree-mobile .cols::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 156px;
-      height: 2px;
-      background: var(--line);
-    }
-    .tree-mobile .col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 14px;
-      position: relative;
-    }
-    .tree-mobile .col::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 2px;
-      height: 14px;
-      background: var(--line);
-    }
-    .tree-mobile .card { width: 150px; min-height: 118px; }
-    .tree-mobile .mrow.couple .card { width: 126px; }
-    .tree-mobile .marriage { padding-bottom: 0; align-self: center; }
-    .tree-mobile .mlabel {
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      padding: 3px 14px;
-      border: 1px dashed var(--border-strong);
-      border-radius: 999px;
-    }
+    .tree .card { width: 140px; min-height: 118px; }
+    .tree .heart { margin-top: 44px; }
   }
 </style>
 </head>
@@ -482,79 +352,34 @@
     <p class="subtitle">Starting from Rabab — scroll down to meet the whole family.</p>
   </header>
 
-  <div class="tree-wrap">
-    <ul class="tree">
-      <li class="reveal">
-        <div class="card" data-id="rabab"></div>
-        <ul>
-          <li class="reveal"><div class="card" data-id="rihab"></div></li>
-          <li class="reveal"><div class="card" data-id="chaimae"></div></li>
-          <li class="reveal">
-            <div class="couple">
-              <div class="card" data-id="mohammed"></div>
-              <span class="marriage">♥</span>
-              <div class="card" data-id="aicha"></div>
-            </div>
-            <ul>
-              <li class="reveal">
-                <div class="card" data-id="mima"></div>
-                <ul>
-                  <li class="reveal"><div class="card" data-id="aunt-f1"></div></li>
-                  <li class="reveal"><div class="card" data-id="aunt-f2"></div></li>
-                </ul>
-              </li>
-              <li class="reveal">
-                <div class="card" data-id="grandma-m"></div>
-                <ul>
-                  <li class="reveal"><div class="card" data-id="uncles"></div></li>
-                  <li class="reveal">
-                    <div class="card" data-id="aunt-m"></div>
-                    <ul>
-                      <li class="reveal"><div class="card" data-id="cousin"></div></li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Mobile: vertical tree, one row per relevance level -->
-  <div class="tree-mobile">
+  <div class="tree">
     <div class="mrow reveal"><div class="card" data-id="rabab"></div></div>
 
     <div class="conn reveal"></div>
     <div class="mrow two reveal"><div class="card" data-id="rihab"></div><div class="card" data-id="chaimae"></div></div>
 
     <div class="conn reveal"></div>
-    <div class="mrow two couple reveal">
-      <div class="card" data-id="mohammed"></div>
-      <span class="marriage">♥</span>
-      <div class="card" data-id="aicha"></div>
-    </div>
-
-    <div class="branch">
-      <div class="b-vert reveal"></div>
-      <div class="cols">
-        <div class="col reveal">
-          <div class="card" data-id="mima"></div>
-          <div class="conn"></div>
-          <div class="mrow"><div class="card" data-id="aunt-f1"></div></div>
-          <div class="conn"></div>
-          <div class="mrow"><div class="card" data-id="aunt-f2"></div></div>
-        </div>
-        <div class="col reveal">
-          <div class="card" data-id="grandma-m"></div>
-          <div class="conn"></div>
-          <div class="mrow"><div class="card" data-id="uncles"></div></div>
-          <div class="conn"></div>
-          <div class="mrow"><div class="card" data-id="aunt-m"></div></div>
-          <div class="conn"></div>
-          <div class="mrow"><div class="card" data-id="cousin"></div></div>
-        </div>
+    <div class="family reveal">
+      <div class="f-col">
+        <div class="card" data-id="mohammed"></div>
+        <div class="conn"></div>
+        <div class="card" data-id="mima"></div>
+        <div class="conn"></div>
+        <div class="card" data-id="aunt-f1"></div>
+        <div class="conn"></div>
+        <div class="card" data-id="aunt-f2"></div>
+      </div>
+      <span class="heart">♥</span>
+      <div class="f-col">
+        <div class="card" data-id="aicha"></div>
+        <div class="conn"></div>
+        <div class="card" data-id="grandma-m"></div>
+        <div class="conn"></div>
+        <div class="card" data-id="uncles"></div>
+        <div class="conn"></div>
+        <div class="card" data-id="aunt-m"></div>
+        <div class="conn"></div>
+        <div class="card" data-id="cousin"></div>
       </div>
     </div>
   </div>
