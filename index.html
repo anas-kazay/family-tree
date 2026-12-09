@@ -412,6 +412,49 @@
       height: 26px;
       background: var(--line);
     }
+    .tree-mobile .branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tree-mobile .b-vert {
+      width: 2px;
+      height: 16px;
+      background: var(--line);
+    }
+    .tree-mobile .cols {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      position: relative;
+    }
+    .tree-mobile .cols::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 156px;
+      height: 2px;
+      background: var(--line);
+    }
+    .tree-mobile .col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14px;
+      position: relative;
+    }
+    .tree-mobile .col::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 14px;
+      background: var(--line);
+    }
     .tree-mobile .card { width: 150px; min-height: 118px; }
     .tree-mobile .mrow.couple .card { width: 126px; }
     .tree-mobile .marriage { padding-bottom: 0; align-self: center; }
@@ -454,9 +497,15 @@
             </div>
             <ul>
               <li class="reveal">
-                <div class="side-label">Mother's side</div>
+                <div class="card" data-id="mima"></div>
                 <ul>
-                  <li class="reveal"><div class="card" data-id="grandma-m"></div></li>
+                  <li class="reveal"><div class="card" data-id="aunt-f1"></div></li>
+                  <li class="reveal"><div class="card" data-id="aunt-f2"></div></li>
+                </ul>
+              </li>
+              <li class="reveal">
+                <div class="card" data-id="grandma-m"></div>
+                <ul>
                   <li class="reveal"><div class="card" data-id="uncles"></div></li>
                   <li class="reveal">
                     <div class="card" data-id="aunt-m"></div>
@@ -464,14 +513,6 @@
                       <li class="reveal"><div class="card" data-id="cousin"></div></li>
                     </ul>
                   </li>
-                </ul>
-              </li>
-              <li class="reveal">
-                <div class="side-label">Father's side</div>
-                <ul>
-                  <li class="reveal"><div class="card" data-id="mima"></div></li>
-                  <li class="reveal"><div class="card" data-id="aunt-f1"></div></li>
-                  <li class="reveal"><div class="card" data-id="aunt-f2"></div></li>
                 </ul>
               </li>
             </ul>
@@ -495,26 +536,27 @@
       <div class="card" data-id="aicha"></div>
     </div>
 
-    <div class="conn reveal"></div>
-    <div class="mlabel reveal">Mother's side</div>
-
-    <div class="conn reveal"></div>
-    <div class="mrow reveal"><div class="card" data-id="grandma-m"></div></div>
-
-    <div class="conn reveal"></div>
-    <div class="mrow two reveal"><div class="card" data-id="uncles"></div><div class="card" data-id="aunt-m"></div></div>
-
-    <div class="conn reveal"></div>
-    <div class="mrow reveal"><div class="card" data-id="cousin"></div></div>
-
-    <div class="conn reveal"></div>
-    <div class="mlabel reveal">Father's side</div>
-
-    <div class="conn reveal"></div>
-    <div class="mrow reveal"><div class="card" data-id="mima"></div></div>
-
-    <div class="conn reveal"></div>
-    <div class="mrow two reveal"><div class="card" data-id="aunt-f1"></div><div class="card" data-id="aunt-f2"></div></div>
+    <div class="branch">
+      <div class="b-vert reveal"></div>
+      <div class="cols">
+        <div class="col reveal">
+          <div class="card" data-id="mima"></div>
+          <div class="conn"></div>
+          <div class="mrow"><div class="card" data-id="aunt-f1"></div></div>
+          <div class="conn"></div>
+          <div class="mrow"><div class="card" data-id="aunt-f2"></div></div>
+        </div>
+        <div class="col reveal">
+          <div class="card" data-id="grandma-m"></div>
+          <div class="conn"></div>
+          <div class="mrow"><div class="card" data-id="uncles"></div></div>
+          <div class="conn"></div>
+          <div class="mrow"><div class="card" data-id="aunt-m"></div></div>
+          <div class="conn"></div>
+          <div class="mrow"><div class="card" data-id="cousin"></div></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <p class="hint">Tap a card for details &amp; notes</p>
