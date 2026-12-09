@@ -51,7 +51,7 @@
     padding: 56px 20px 90px;
   }
 
-  header { text-align: center; margin-bottom: 36px; }
+  header { text-align: center; margin-bottom: 30px; }
 
   .eyebrow {
     letter-spacing: 0.4em;
@@ -64,7 +64,7 @@
   h1 {
     font-family: 'Playfair Display', serif;
     font-weight: 700;
-    font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+    font-size: clamp(2rem, 5vw, 3.2rem);
     line-height: 1.08;
     margin: 14px 0 12px;
     color: var(--text);
@@ -75,24 +75,80 @@
     font-weight: 400;
     max-width: 540px;
     margin: 0 auto;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
+  }
+
+  /* ---------- Tree (classic connector layout) ---------- */
+  .tree-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 0 20px;
+  }
+
+  .tree {
+    margin: 0 auto;
+    width: max-content;
+    list-style: none;
+    padding: 0;
+  }
+
+  .tree ul {
+    list-style: none;
+    display: flex;
+    position: relative;
+    padding: 26px 0 0;
+    margin: 0;
+  }
+
+  .tree li {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 26px 6px 0;
+  }
+
+  /* connectors */
+  .tree li::before,
+  .tree li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: 1.5px solid var(--line);
+    width: 50%;
+    height: 26px;
+  }
+  .tree li::after {
+    right: auto;
+    left: 50%;
+    border-left: 1.5px solid var(--line);
+  }
+  .tree li:only-child::after,
+  .tree li:only-child::before { display: none; }
+  .tree li:only-child { padding-top: 0; }
+  .tree li:first-child::before,
+  .tree li:last-child::after { border: 0 none; }
+  .tree li:last-child::before {
+    border-right: 1.5px solid var(--line);
+    border-radius: 0 4px 0 0;
+  }
+  .tree li:first-child::after { border-radius: 4px 0 0 0; }
+  .tree ul ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 1.5px solid var(--line);
+    width: 0;
+    height: 26px;
   }
 
   /* ---------- Cards ---------- */
-  .card-wrap {
-    opacity: 1;
-    transform: none;
-  }
-
-  .js .card-wrap {
-    opacity: 0;
-    transform: translateY(26px) scale(0.97);
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1);
-    will-change: opacity, transform;
-  }
-  .js .card-wrap.in-view {
-    opacity: 1;
-    transform: none;
+  .tree .card {
+    width: 132px;
+    min-height: 118px;
   }
 
   .card {
@@ -100,7 +156,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 20px 12px 16px;
+    padding: 18px 12px 14px;
     text-align: center;
     box-shadow: var(--shadow);
     cursor: pointer;
@@ -113,64 +169,64 @@
   }
 
   .avatar {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    margin: 0 auto 10px;
+    margin: 0 auto 9px;
     display: grid;
     place-items: center;
     background: var(--accent-soft);
     color: var(--accent);
   }
-  .avatar svg { width: 22px; height: 22px; }
+  .avatar svg { width: 21px; height: 21px; }
 
   .name {
     font-family: 'Playfair Display', serif;
     font-weight: 600;
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     color: var(--text);
     line-height: 1.2;
   }
 
   .relation {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     color: var(--accent-strong);
     margin-top: 4px;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.3;
   }
 
   .location {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin-top: 10px;
-    font-size: 0.72rem;
+    margin-top: 9px;
+    font-size: 0.7rem;
     color: var(--muted);
   }
-  .location svg { width: 12px; height: 12px; color: var(--accent); }
+  .location svg { width: 11px; height: 11px; color: var(--accent); }
 
   .note-dot {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 20px;
-    height: 20px;
+    top: 7px;
+    right: 7px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     background: var(--accent-soft);
     color: var(--accent);
   }
-  .note-dot svg { width: 11px; height: 11px; }
+  .note-dot svg { width: 10px; height: 10px; }
 
   .chip {
     display: inline-block;
-    margin-top: 10px;
-    padding: 2px 10px;
-    font-size: 0.58rem;
+    margin-top: 9px;
+    padding: 2px 9px;
+    font-size: 0.56rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     border-radius: 999px;
     color: var(--accent-strong);
@@ -182,105 +238,52 @@
     box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
   }
 
-  .hint {
-    margin-top: 36px;
-    text-align: center;
-    font-size: 0.78rem;
-    color: var(--faint);
+  /* couple */
+  .couple {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .couple .card { width: 118px; }
+  .marriage {
+    align-self: center;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding-bottom: 26px;
   }
 
-  /* ---------- Desktop tree ---------- */
-  .tree-scroll { overflow-x: auto; }
-
-  .tree-desktop {
-    position: relative;
-    width: 1200px;
-    height: 1000px;
-    margin: 0 auto;
-  }
-
-  .tree-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  .tree-svg path {
-    fill: none;
-    stroke: var(--line);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-  }
-
-  .node {
-    position: absolute;
-    transform: translateX(-50%);
-  }
-  .node .card { width: 150px; }
-
-  /* ---------- Mobile tree ---------- */
-  .tree-mobile {
-    display: none;
-    position: relative;
-    padding-left: 30px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  .tree-mobile::before {
-    content: "";
-    position: absolute;
-    left: 8px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--line);
-  }
-
-  .m-gen { position: relative; margin-bottom: 30px; }
-  .m-gen::before {
-    content: "";
-    position: absolute;
-    left: -22px;
-    top: 6px;
-    width: 16px;
-    height: 2px;
-    background: var(--line);
-  }
-  .m-gen::after {
-    content: "";
-    position: absolute;
-    left: -26px;
-    top: 3px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .m-gen-label {
-    font-size: 0.7rem;
+  /* side labels */
+  .side-label {
+    font-size: 0.64rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent);
     font-weight: 600;
-    margin-bottom: 14px;
+    text-align: center;
+    padding: 2px 12px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 999px;
+    margin-bottom: 4px;
   }
 
-  .m-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  /* ---------- Scroll reveal (links + cards) ---------- */
+  .js .tree li {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1);
+    will-change: opacity, transform;
   }
-  .m-row .card-wrap { flex: 1 1 150px; max-width: 220px; }
+  .js .tree li.in-view {
+    opacity: 1;
+    transform: none;
+  }
 
-  .m-couple {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    max-width: 320px;
-    margin-bottom: 12px;
+  .hint {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--faint);
   }
 
   /* ---------- Modal ---------- */
@@ -374,10 +377,11 @@
   .modal-close:hover { background: var(--accent-strong); }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 1023px) {
-    .tree-scroll { display: none; }
-    .tree-mobile { display: block; }
-    .page { padding: 44px 16px 70px; }
+  @media (max-width: 640px) {
+    .page { padding: 40px 12px 70px; }
+    .tree .card { width: 118px; min-height: 110px; }
+    .couple .card { width: 104px; }
+    .tree li { padding: 22px 4px 0; }
   }
 </style>
 </head>
@@ -389,42 +393,50 @@
   <header>
     <div class="eyebrow">Family tree</div>
     <h1>Rabab's Family</h1>
-    <p class="subtitle">The people around Rabab — how they connect to her, and where they are.</p>
+    <p class="subtitle">Starting from Rabab — scroll down to meet the whole family.</p>
   </header>
 
-  <!-- Desktop: linked tree -->
-  <div class="tree-scroll">
-    <div class="tree-desktop" id="tree-desktop">
-      <svg class="tree-svg" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true">
-        <!-- paternal branch (Mima -> AuntF1, AuntF2, Mohammed) -->
-        <path d="M340 210 V295" />
-        <path d="M90 295 H520" />
-        <path d="M90 295 V380" />
-        <path d="M300 295 V380" />
-        <path d="M520 295 V380" />
-        <!-- maternal branch (GrandmaM -> Aicha, Uncles, AuntM) -->
-        <path d="M860 210 V295" />
-        <path d="M690 295 H1080" />
-        <path d="M690 295 V380" />
-        <path d="M880 295 V380" />
-        <path d="M1080 295 V380" />
-        <!-- marriage -->
-        <path d="M595 460 H615" />
-        <path d="M595 468 H615" />
-        <!-- couple -> children -->
-        <path d="M605 550 V660" />
-        <path d="M445 660 H765" />
-        <path d="M445 660 V760" />
-        <path d="M605 660 V760" />
-        <path d="M765 660 V760" />
-        <!-- AuntM -> Cousin -->
-        <path d="M1080 550 V760" />
-      </svg>
-    </div>
+  <div class="tree-wrap">
+    <ul class="tree">
+      <li>
+        <div class="card" data-id="rabab"></div>
+        <ul>
+          <li><div class="card" data-id="rihab"></div></li>
+          <li><div class="card" data-id="chaimae"></div></li>
+          <li>
+            <div class="couple">
+              <div class="card" data-id="mohammed"></div>
+              <span class="marriage">♥</span>
+              <div class="card" data-id="aicha"></div>
+            </div>
+            <ul>
+              <li>
+                <div class="side-label">Mother's side</div>
+                <ul>
+                  <li><div class="card" data-id="grandma-m"></div></li>
+                  <li><div class="card" data-id="uncles"></div></li>
+                  <li>
+                    <div class="card" data-id="aunt-m"></div>
+                    <ul>
+                      <li><div class="card" data-id="cousin"></div></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="side-label">Father's side</div>
+                <ul>
+                  <li><div class="card" data-id="mima"></div></li>
+                  <li><div class="card" data-id="aunt-f1"></div></li>
+                  <li><div class="card" data-id="aunt-f2"></div></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </div>
-
-  <!-- Mobile: vertical linked tree -->
-  <div class="tree-mobile" id="tree-mobile"></div>
 
   <p class="hint">Tap a card for details &amp; notes</p>
 </main>
@@ -452,103 +464,65 @@
     note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1-4.2A8.5 8.5 0 1 1 21 11.5z"/></svg>',
   };
 
-  /* ---------- Family data ----------
-     x/y = desktop tree position (viewBox 1200x1000). location/note null when unknown. */
+  /* ---------- Family data ---------- */
   const people = [
-    { id:"rabab",     name:"Rabab",      relation:"Root",                       icon:"female", location:null,          note:null,                                          x:605,  y:760, focus:true },
-    { id:"rihab",     name:"Rihab",      relation:"Twin sister",                 icon:"female", location:null,          note:"Rabab's twin.",                               x:445,  y:760 },
-    { id:"chaimae",   name:"Chaimae",    relation:"Sister",                      icon:"female", location:null,          note:null,                                          x:765,  y:760 },
-    { id:"mohammed",  name:"Mohammed",   relation:"Father",                      icon:"male",   location:"Missour",    note:null,                                          x:520,  y:380 },
-    { id:"aicha",     name:"Aicha",      relation:"Mother",                      icon:"female", location:null,          note:null,                                          x:690,  y:380 },
-    { id:"uncles",    name:"Uncles",     relation:"Mother's brothers",           icon:"male",   location:"Boulman",    note:"Her mother has one or more brothers here.",   x:880,  y:380 },
-    { id:"grandma-m", name:"Grandmother",relation:"Mother's mother",             icon:"female", location:"Sefro",      note:null,                                          x:860,  y:40  },
-    { id:"aunt-m",    name:"Aunt",       relation:"Mother's sister",             icon:"female", location:"Sefro",      note:null,                                          x:1080, y:380 },
-    { id:"cousin",    name:"Cousin",     relation:"Mother's sister's daughter",  icon:"female", location:"Chefchaouen", note:"Married.",                                   x:1080, y:760 },
-    { id:"mima",      name:"Mima",       relation:"Father's mother",             icon:"female", location:"Missour",    note:null,                                          x:340,  y:40  },
-    { id:"aunt-f1",   name:"Aunt",       relation:"Father's sister · married",   icon:"female", location:null,          note:"Her husband gives Rabab money on holidays.",  x:90,   y:380 },
-    { id:"aunt-f2",   name:"Aunt",       relation:"Father's sister · unmarried", icon:"female", location:null,          note:"Takes care of Rabab a lot.",                 x:300,  y:380 },
-  ];
-
-  const mobileGroups = [
-    { label:"Grandparents",        couple:null,                     ids:["mima", "grandma-m"] },
-    { label:"Parents & siblings",  couple:["mohammed", "aicha"],    ids:["aunt-f1", "aunt-f2", "uncles", "aunt-m"] },
-    { label:"Children",            couple:null,                     ids:["rabab", "rihab", "chaimae", "cousin"] },
+    { id:"rabab",     name:"Rabab",      relation:"Root",                       icon:"female", location:"Brachoua",    note:null,                                          focus:true },
+    { id:"rihab",     name:"Rihab",      relation:"Twin sister",                 icon:"female", location:"Kenitra",    note:"Rabab's twin.",                               },
+    { id:"chaimae",   name:"Chaimae",    relation:"Sister",                      icon:"female", location:"Fes",        note:null,                                          },
+    { id:"mohammed",  name:"Mohammed",   relation:"Father",                      icon:"male",   location:"Missour",    note:null,                                          },
+    { id:"aicha",     name:"Aicha",      relation:"Mother",                      icon:"female", location:null,          note:null,                                          },
+    { id:"uncles",    name:"Uncles",     relation:"Mother's brothers",           icon:"male",   location:"Boulman",    note:"Her mother has one or more brothers here.",   },
+    { id:"grandma-m", name:"Grandmother",relation:"Mother's mother",             icon:"female", location:"Sefro",      note:null,                                          },
+    { id:"aunt-m",    name:"Aunt",       relation:"Mother's sister",             icon:"female", location:"Sefro",      note:null,                                          },
+    { id:"cousin",    name:"Cousin",     relation:"Mother's sister's daughter",  icon:"female", location:"Chefchaouen", note:"Married.",                                   },
+    { id:"mima",      name:"Mima",       relation:"Father's mother",             icon:"female", location:"Missour",    note:null,                                          },
+    { id:"aunt-f1",   name:"Aunt",       relation:"Father's sister · married",   icon:"female", location:null,          note:"Her husband gives Rabab money on holidays.",  },
+    { id:"aunt-f2",   name:"Aunt",       relation:"Father's sister · unmarried", icon:"female", location:null,          note:"Takes care of Rabab a lot.",                 },
   ];
 
   const byId = (id) => people.find((p) => p.id === id);
 
-  function cardHTML(p) {
+  function cardInner(p) {
     const loc = p.location
       ? '<div class="location">' + icons.pin + '<span>' + p.location + '</span></div>'
       : '';
     const dot = p.note ? '<span class="note-dot">' + icons.note + '</span>' : '';
     const chip = p.focus ? '<span class="chip">root</span>' : '';
-    return (
-      '<div class="card-wrap" data-id="' + p.id + '">' +
-        '<article class="card' + (p.focus ? ' focus' : '') + '">' +
-          dot +
-          '<div class="avatar">' + icons[p.icon] + '</div>' +
-          '<div class="name">' + p.name + '</div>' +
-          '<div class="relation">' + p.relation + '</div>' +
-          loc + chip +
-        '</article>' +
-      '</div>'
-    );
+    return dot +
+      '<div class="avatar">' + icons[p.icon] + '</div>' +
+      '<div class="name">' + p.name + '</div>' +
+      '<div class="relation">' + p.relation + '</div>' +
+      loc + chip;
   }
 
-  /* ---------- Desktop tree ---------- */
-  const desktop = document.getElementById("tree-desktop");
-  people.forEach((p) => {
-    const node = document.createElement("div");
-    node.className = "node";
-    node.style.left = (p.x / 1200 * 100) + "%";
-    node.style.top = p.y + "px";
-    node.innerHTML = cardHTML(p);
-    desktop.appendChild(node);
+  /* ---------- Fill cards ---------- */
+  const cards = document.querySelectorAll('.card[data-id]');
+  cards.forEach((el) => {
+    const p = byId(el.dataset.id);
+    if (!p) return;
+    if (p.focus) el.classList.add('focus');
+    el.innerHTML = cardInner(p);
   });
 
-  /* ---------- Mobile tree ---------- */
-  const mobile = document.getElementById("tree-mobile");
-  mobileGroups.forEach((g) => {
-    const gen = document.createElement("div");
-    gen.className = "m-gen";
-    gen.innerHTML = '<div class="m-gen-label">' + g.label + '</div>';
-
-    if (g.couple) {
-      const couple = document.createElement("div");
-      couple.className = "m-couple";
-      g.couple.forEach((id) => { couple.innerHTML += cardHTML(byId(id)); });
-      gen.appendChild(couple);
-    }
-
-    const row = document.createElement("div");
-    row.className = "m-row";
-    g.ids.forEach((id) => { row.innerHTML += cardHTML(byId(id)); });
-    gen.appendChild(row);
-
-    mobile.appendChild(gen);
-  });
-
-  /* ---------- Scroll pop-out animation ---------- */
-  const wraps = document.querySelectorAll(".card-wrap");
+  /* ---------- Scroll reveal (observe each tree node) ---------- */
+  const lis = document.querySelectorAll('.tree li');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
+        entry.target.classList.add('in-view');
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-
-  wraps.forEach((w) => io.observe(w));
+  }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+  lis.forEach((li) => io.observe(li));
 
   /* ---------- Modal ---------- */
-  const modal = document.getElementById("modal");
-  const mAvatar = document.getElementById("m-avatar");
-  const mName = document.getElementById("m-name");
-  const mRelation = document.getElementById("m-relation");
-  const mLocation = document.getElementById("m-location");
-  const mNote = document.getElementById("m-note");
+  const modal = document.getElementById('modal');
+  const mAvatar = document.getElementById('m-avatar');
+  const mName = document.getElementById('m-name');
+  const mRelation = document.getElementById('m-relation');
+  const mLocation = document.getElementById('m-location');
+  const mNote = document.getElementById('m-note');
 
   function openModal(id) {
     const p = byId(id);
@@ -559,31 +533,32 @@
     mRelation.textContent = p.relation;
 
     if (p.location) {
-      mLocation.style.display = "inline-flex";
-      mLocation.innerHTML = icons.pin + "<span>" + p.location + "</span>";
+      mLocation.style.display = 'inline-flex';
+      mLocation.innerHTML = icons.pin + '<span>' + p.location + '</span>';
     } else {
-      mLocation.style.display = "none";
-      mLocation.innerHTML = "";
+      mLocation.style.display = 'none';
+      mLocation.innerHTML = '';
     }
 
     if (p.note) {
-      mNote.style.display = "block";
+      mNote.style.display = 'block';
       mNote.innerHTML = '<span class="label">Note</span>' + p.note;
     } else {
-      mNote.style.display = "none";
-      mNote.innerHTML = "";
+      mNote.style.display = 'none';
+      mNote.innerHTML = '';
     }
 
-    modal.classList.add("open");
+    modal.classList.add('open');
   }
 
-  wraps.forEach((el) => {
-    el.addEventListener("click", () => openModal(el.dataset.id));
+  cards.forEach((el) => {
+    el.addEventListener('click', () => openModal(el.dataset.id));
   });
 
-  document.getElementById("m-close").addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+  document.getElementById('m-close').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
 </script>
 </body>
 </html>
+
